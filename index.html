@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5c8a">
+  <title>प्रेमाचा Score ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 20px; font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe0eb, #f4e4ff);
+      color: #3b2430;
+    }
+    .card {
+      width: 100%; max-width: 390px; background: #fff; padding: 28px 22px;
+      border-radius: 22px; text-align: center;
+      box-shadow: 0 12px 35px rgba(120, 45, 85, .14);
+    }
+    .heart { font-size: 42px; margin-bottom: 8px; }
+    h1 { margin: 0 0 8px; color: #e83e78; font-size: 29px; }
+    .intro { margin: 0 0 24px; color: #765b68; }
+    label { display: block; text-align: left; font-weight: 700; margin: 14px 0 7px; }
+    input {
+      width: 100%; padding: 14px; border: 1px solid #efc7d7;
+      border-radius: 11px; font-size: 16px; outline: none;
+    }
+    input:focus { border-color: #e83e78; box-shadow: 0 0 0 3px #ffe5ef; }
+    button {
+      width: 100%; border: 0; border-radius: 12px; padding: 14px;
+      margin-top: 19px; background: #ed4b83; color: white;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    button:active { transform: scale(.99); }
+    #result { display: none; margin-top: 22px; padding: 18px 12px; background: #fff0f5; border-radius: 14px; }
+    #score { font-size: 42px; font-weight: 800; color: #e83e78; margin: 7px 0; }
+    #message { font-size: 17px; font-weight: 700; }
+    #share { background: #25a45a; margin-top: 12px; }
+    .disclaimer { margin: 19px 0 0; color: #927d87; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">💗</div>
+    <h1>प्रेमाचा Score</h1>
+    <p class="intro">तुमच्या प्रेमाची टक्केवारी किती? 😉</p>
+
+    <label for="yourName">Your name</label>
+    <input id="yourName" type="text" maxlength="30" placeholder="Enter your name">
+
+    <label for="crushName">Your crush's name</label>
+    <input id="crushName" type="text" maxlength="30" placeholder="Enter your crush's name">
+
+    <button id="calculate">❤️ Calculate Love</button>
+
+    <section id="result" aria-live="polite">
+      <div id="names"></div>
+      <div id="score"></div>
+      <div id="message"></div>
+      <button id="share">Share on WhatsApp</button>
+    </section>
+
+    <p class="disclaimer">Just for fun! This is a random result, not a real compatibility test. 😊</p>
+  </main>
+
+  <script>
+    const messages = [
+      [90, "Made for each other! ❤️"],
+      [75, "Something is cooking! 😉"],
+      [55, "There's a little spark! ✨"],
+      [35, "It's complicated! 😅"],
+      [0, "Bhai, move on! 😂"]
+    ];
+
+    let latestResult = "";
+
+    document.getElementById("calculate").addEventListener("click", () => {
+      const yourName = document.getElementById("yourName").value.trim();
+      const crushName = document.getElementById("crushName").value.trim();
+
+      if (!yourName || !crushName) {
+        alert("Please enter both names first.");
+        return;
+      }
+
+      const percentage = Math.floor(Math.random() * 100) + 1;
+      const message = messages.find(([minimum]) => percentage >= minimum)[1];
+
+      document.getElementById("names").textContent = `${yourName} ❤️ ${crushName}`;
+      document.getElementById("score").textContent = `${percentage}%`;
+      document.getElementById("message").textContent = message;
+      document.getElementById("result").style.display = "block";
+
+      latestResult = `💗 Love Meter 💗\n${yourName} ❤️ ${crushName}\nLove score: ${percentage}%\n${message}\n\nJust for fun!`;
+    });
+
+    document.getElementById("share").addEventListener("click", () => {
+      if (!latestResult) return;
+      const url = `https://wa.me/?text=${encodeURIComponent(latestResult)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
